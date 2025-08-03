@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Ergın Market - Kastamonu Ağlı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f27a1a;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+            --gray-color: #7f8c8d;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        
+        body.admin-panel-open {
+            position: fixed;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        
+        nav {
+            background-color: var(--secondary-color);
+            padding: 0.8rem;
+            position: sticky;
+            top: 82px;
+            z-index: 99;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav ul li {
+            margin: 0.2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul li a:hover, nav ul li a:focus {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        nav ul li a i {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('market-bg.jpg') center/cover no-repeat;
+            height: 50vh;
+            max-height: 500px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            background-color: rgba(0,0,0,0.5);
+            border-radius: var(--border-radius);
+        }
+        
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e06d12;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            flex: 1;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: clamp(1.8rem, 5vw, 2.2rem);
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .product-image-container {
+            position: relative;
+            padding-bottom: 100%;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .product-category {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-description {
+            color: var(--gray-color);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+        
+        .price-container {
+            margin: 0.5rem 0 1rem;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .current-price {
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .discounted-price {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .discount-badge {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: auto;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366;
+            color: white;
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            flex: 1;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        
+        .whatsapp-btn:hover, .whatsapp-btn:focus {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        .whatsapp-btn i {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+        
+        .delivery-info {
+            background-color: #e8f4fc;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 3rem;
+            border-left: 4px solid #2980b9;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .delivery-info h3 {
+            color: #2980b9;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .delivery-info h3 i {
+            margin-right: 10px;
+        }
+        
+        .delivery-info p {
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .delivery-info strong {
+            color: var(--secondary-color);
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .gallery-item {
+            height: 0;
+            padding-bottom: 100%;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+        
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        
+        .contact {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .contact .container {
+            max-width: 800px;
+        }
+        
+        .contact h2 {
+            margin-bottom: 1.5rem;
+            font-size: clamp(1.8rem, 5vw, 2.2rem);
+        }
+        
+        .contact-info {
+            margin-bottom: 2rem;
+            text-align: left;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-info p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 12px;
+            font-size: 1.2em;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .contact-info a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+        
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Admin Panel */
+        .admin-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .admin-overlay.active {
+            opacity: 1;
+        }
+
+        .admin-panel {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            width: 95%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .admin-panel h3 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            text-align: center;
+            font-size: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .admin-panel label {
+            display: block;
+            margin: 1rem 0 0.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .admin-panel input, 
+        .admin-panel select,
+        .admin-panel textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .admin-panel input:focus, 
+        .admin-panel select:focus,
+        .admin-panel textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(242, 122, 26, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .admin-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .admin-btn {
+            padding: 0.8rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-btn i {
+            margin-right: 8px;
+        }
+        
+        .admin-btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .admin-btn-primary:hover {
+            background-color: #e06d12;
+        }
+        
+        .admin-btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .admin-btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .admin-btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .admin-btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        
+        #adminMessage {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .close-admin {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-admin:hover {
+            color: var(--accent-color);
+        }
+        
+        .product-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 1rem 0;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+        }
+        
+        .product-list-item {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .product-list-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .product-list-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .product-list-btn {
+            background: none;
+            border: none;
+            color: var(--gray-color);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            padding: 0.3rem;
+        }
+        
+        .product-list-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        .product-list-btn.delete {
+            color: var(--accent-color);
+        }
+        
+        /* Image preview */
+        .image-preview-container {
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: var(--border-radius);
+            border: 1px dashed #ccc;
+            display: none;
+        }
+        
+        .image-upload-btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: #f0f0f0;
+            color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 0.5rem;
+            font-weight: 500;
+            border: 1px solid #ddd;
+        }
+        
+        .image-upload-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Tabs */
+        .admin-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1.5rem;
+        }
+        
+        .admin-tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray-color);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .admin-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .admin-panel {
+                padding: 1.5rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .admin-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                width: 100%;
+                margin: 0.2rem 0;
+            }
+            
+            nav ul li a {
+                justify-content: center;
+                padding: 0.8rem;
+            }
+            
+            .hero {
+                height: 40vh;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .admin-panel {
+                padding: 1.2rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ERGIN MARKET</div>
+        <div>Kastamonu Ağlı</div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#urunler"><i class="fas fa-shopping-basket"></i> Ürünler</a></li>
+            <li><a href="#galeri"><i class="fas fa-images"></i> Galeri</a></li>
+            <li><a href="#teslimat"><i class="fas fa-truck"></i> Teslimat</a></li>
+            <li><a href="#iletisim"><i class="fas fa-phone-alt"></i> İletişim</a></li>
+            <li><a href="#" id="adminLink"><i class="fas fa-user-cog"></i> Market Girişi</a></li>
+        </ul>
+    </nav>
+    
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Ağlı'nın En Güvenilir Marketi</h1>
+            <p>Taze ürünler, uygun fiyatlar ve hızlı teslimat</p>
+            <a href="#urunler" class="btn btn-primary"><i class="fas fa-arrow-down"></i> Ürünlere Gözat</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <section id="urunler">
+            <h2 class="section-title">ÜRÜNLERİMİZ</h2>
+            
+            <div class="products" id="productsContainer">
+                <!-- Products will be loaded here dynamically -->
+            </div>
+        </section>
+        
+        <section id="teslimat">
+            <h2 class="section-title">TESLİMAT BİLGİLERİ</h2>
+            
+            <div class="delivery-info">
+                <h3><i class="fas fa-truck"></i> Adrese Teslimat Hizmeti</h3>
+                <p><strong>1000 TL ve üzeri alışverişlerde:</strong> Ücretsiz teslimat</p>
+                <p><strong>1000 TL altı alışverişlerde:</strong> Ağlı içi teslimat ücreti 100 TL</p>
+                <p><strong>Teslimat süresi:</strong> Siparişiniz aynı gün teslim edilir</p>
+                <p>Özel siparişleriniz için WhatsApp üzerinden bize ulaşabilirsiniz.</p>
+            </div>
+        </section>
+        
+        <section id="galeri">
+            <h2 class="section-title">MARKET GALERİSİ</h2>
+            
+            <div class="gallery">
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/FELlmJ8.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/T34eiRc-QE.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/U08DNx_MJt7r.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/IUFbhNa4tC.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/IUFbhNa4tC.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/jBxb_JAMVpZ.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/vzyOk.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/DI8BsvSeFk.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/nGRqmby.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('https://r.resimlink.com/On2WRxDVL6d.jpg');"></div>
+            </div>
+        </section>
+    </div>
+    
+    <section class="contact" id="iletisim">
+        <div class="container">
+            <h2>İLETİŞİM</h2>
+            
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> <strong>Adres:</strong> Kastamonu/Ağlı</p>
+                <p><i class="fas fa-phone-alt"></i> <strong>Telefon:</strong> <a href="tel:+905465420353">0546 542 0353</a></p>
+                <p><i class="fas fa-clock"></i> <strong>Çalışma Saatleri:</strong> 08:00 - 20:00 (Pazartesi - Pazar)</p>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/905465420353" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <a href="https://wa.me/905465420353" class="btn btn-primary"><i class="fab fa-whatsapp"></i> WhatsApp'tan Bize Ulaşın</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="currentYear"></span> Ergın Market - Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- Admin Panel Overlay -->
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-panel" id="adminPanel">
+            <button class="close-admin" id="closeAdminPanel">&times;</button>
+            <h3>Market Yönetim Paneli</h3>
+            
+            <!-- Giriş Formu -->
+            <div id="adminLoginForm">
+                <label for="adminPasswordInput">Yönetici Şifresi:</label>
+                <input type="password" id="adminPasswordInput" placeholder="Şifrenizi girin" autocomplete="off">
+                <div class="admin-actions">
+                    <button type="button" class="admin-btn admin-btn-primary" id="adminLoginBtn">
+                        <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                    </button>
+                    <button type="button" class="admin-btn admin-btn-secondary" id="adminCancelBtn">
+                        <i class="fas fa-times"></i> İptal
+                    </button>
+                </div>
+                <div id="adminLoginMessage"></div>
+            </div>
+            
+            <!-- Yönetim Paneli (Giriş yapınca görünecek) -->
+            <div id="adminManagementPanel" style="display: none;">
+                <div class="admin-tabs">
+                    <div class="admin-tab active" data-tab="products">Ürün Yönetimi</div>
+                    <div class="admin-tab" data-tab="settings">Ayarlar</div>
+                </div>
+                
+                <div class="tab-content active" id="productsTab">
+                    <div class="form-group">
+                        <label>Mevcut Ürünler</label>
+                        <div class="product-list" id="productList">
+                            <!-- Product list will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminProductAction">İşlem Seçin:</label>
+                        <select id="adminProductAction" class="form-control">
+                            <option value="add">Yeni Ürün Ekle</option>
+                            <option value="edit">Ürün Düzenle</option>
+                        </select>
+                    </div>
+                    
+                    <div id="productForm">
+                        <div class="form-group">
+                            <label for="productId">Ürün ID (benzersiz):</label>
+                            <input type="text" id="productId" placeholder="örn: mutfak-tupu">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productName">Ürün Adı:</label>
+                            <input type="text" id="productName" placeholder="Örnek: Mutfak Tüpü">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productCategory">Kategori:</label>
+                            <input type="text" id="productCategory" placeholder="Örnek: Temel Gıda">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productDescription">Açıklama:</label>
+                            <textarea id="productDescription" rows="3" placeholder="Ürün açıklaması"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPrice">Fiyat (TL):</label>
+                                <input type="number" id="productPrice" min="0" step="0.01" placeholder="Örnek: 99.99">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="discountRate">İndirim Oranı (%):</label>
+                                <input type="number" id="discountRate" min="0" max="100" placeholder="0-100 arası">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Ürün Görseli:</label>
+                            <div class="image-preview-container">
+                                <img id="imagePreview" class="image-preview" src="" alt="Ürün görseli önizleme">
+                                <input type="file" id="productImage" accept="image/*" style="display: none;">
+                                <label for="productImage" class="image-upload-btn">
+                                    <i class="fas fa-upload"></i> Görsel Yükle
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-actions">
+                            <button type="button" class="admin-btn admin-btn-primary" id="adminSaveBtn">
+                                <i class="fas fa-save"></i> Kaydet
+                            </button>
+                            <button type="button" class="admin-btn admin-btn-danger" id="adminDeleteBtn">
+                                <i class="fas fa-trash"></i> Sil
+                            </button>
+                            <button type="button" class="admin-btn admin-btn-secondary" id="adminResetBtn">
+                                <i class="fas fa-undo"></i> Sıfırla
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="adminMessage"></div>
+                </div>
+                
+                <div class="tab-content" id="settingsTab">
+                    <div class="form-group">
+                        <label for="adminNewPassword">Yeni Şifre:</label>
+                        <input type="password" id="adminNewPassword" placeholder="Yeni şifre">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminConfirmPassword">Şifreyi Onayla:</label>
+                        <input type="password" id="adminConfirmPassword" placeholder="Şifreyi tekrar girin">
+                    </div>
+                    
+                    <div class="admin-actions">
+                        <button type="button" class="admin-btn admin-btn-primary" id="adminChangePasswordBtn">
+                            <i class="fas fa-key"></i> Şifreyi Değiştir
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Veri Yönetimi</label>
+                        <div class="admin-actions">
+                            <button type="button" class="admin-btn admin-btn-primary" id="exportDataBtn">
+                                <i class="fas fa-file-export"></i> Verileri Dışa Aktar
+                            </button>
+                            <button type="button" class="admin-btn admin-btn-secondary" id="importDataBtn">
+                                <i class="fas fa-file-import"></i> Verileri İçe Aktar
+                            </button>
+                            <input type="file" id="importDataInput" accept=".json" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div id="settingsMessage"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Yıl bilgisini otomatik güncelle
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Admin şifresi (gerçek uygulamada bu sunucu tarafında kontrol edilmeli)
+        const ADMIN_PASSWORD = "ergin123";
+        let isAdminAuthenticated = false;
+        let currentProductId = null;
+        
+        // Storage kontrolü
+        function isStorageAvailable() {
+            try {
+                const storage = window.localStorage;
+                const testKey = '__storage_test__';
+                storage.setItem(testKey, testKey);
+                storage.removeItem(testKey);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        const storage = isStorageAvailable() ? window.localStorage : window.sessionStorage;
+        
+        // Ürün verilerini yükle
+        function loadProducts() {
+            const products = JSON.parse(storage.getItem('market_products')) || {};
+            
+            // Varsayılan ürünler (ilk yükleme için)
+            if (Object.keys(products).length === 0) {
+                const defaultProducts = {
+                    'mutfak-tupu': {
+                        id: 'mutfak-tupu',
+                        name: 'Mutfak Tüpü',
+                        category: 'Gaz Ürünleri',
+                        description: '12 kg mutfak tüpü, güvenli ve uzun ömürlü',
+                        price: 450,
+                        discount: null,
+                        image: 'mutfak-tupu.jpg'
+                    },
+                    'su': {
+                        id: 'su',
+                        name: 'İçme Suyu',
+                        category: 'İçecekler',
+                        description: '19 litrelik damacana su, sağlıklı ve güvenilir',
+                        price: 35,
+                        discount: null,
+                        image: 'su.jpg'
+                    },
+                    'temizlik': {
+                        id: 'temizlik',
+                        name: 'Temizlik Ürünleri',
+                        category: 'Temizlik',
+                        description: 'Çeşitli temizlik ürünleri ve deterjanlar',
+                        price: 75,
+                        discount: null,
+                        image: 'temizlik.jpg'
+                    },
+                    'bakliyat': {
+                        id: 'bakliyat',
+                        name: 'Bakliyatlar',
+                        category: 'Gıda',
+                        description: 'Taze ve kaliteli bakliyat çeşitleri',
+                        price: 55,
+                        discount: null,
+                        image: 'bakliyat.jpg'
+                    }
+                };
+                
+                storage.setItem('market_products', JSON.stringify(defaultProducts));
+                return defaultProducts;
+            }
+            
+            return products;
+        }
+        
+        // Ürünleri sayfada göster
+        function renderProducts() {
+            const products = loadProducts();
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = '';
+            
+            for (const productId in products) {
+                const product = products[productId];
+                const hasDiscount = product.discount && product.discount > 0;
+                const discountedPrice = hasDiscount ? product.price * (1 - product.discount/100) : 0;
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.dataset.productId = productId;
+                
+                productCard.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${product.image || 'placeholder.jpg'}" alt="${product.name}" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name} ${hasDiscount ? `<span class="discount-badge">${product.discount}%</span>` : ''}</h3>
+                        <p class="product-category">${product.category}</p>
+                        <p class="product-description">${product.description}</p>
+                        <div class="price-container">
+                            ${hasDiscount ? `<p class="original-price">${product.price.toFixed(2)} TL</p>` : ''}
+                            ${hasDiscount ? `<p class="discounted-price">${discountedPrice.toFixed(2)} TL</p>` : `<p class="current-price">${product.price.toFixed(2)} TL</p>`}
+                        </div>
+                        <div class="product-actions">
+                            <a href="https://wa.me/905465420353?text=${encodeURIComponent(`${product.name} hakkında bilgi almak istiyorum`)}" class="whatsapp-btn">
+                                <i class="fab fa-whatsapp"></i> Sipariş Ver
+                            </a>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(productCard);
+            }
+        }
+        
+        // Admin paneli göster
+        function showAdminPanel(e) {
+            if(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            const overlay = document.getElementById('adminOverlay');
+            overlay.style.display = 'flex';
+            document.documentElement.classList.add('admin-panel-open');
+            
+            setTimeout(() => {
+                overlay.classList.add('active');
+                document.getElementById('adminPasswordInput').focus();
+            }, 100);
+            
+            return false;
+        }
+
+        // Admin paneli kapat
+        function closeAdminPanel() {
+            const overlay = document.getElementById('adminOverlay');
+            overlay.classList.remove('active');
+            
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                document.documentElement.classList.remove('admin-panel-open');
+            }, 300);
+        }
+
+        // Admin girişi
+        function adminLogin() {
+            const password = document.getElementById('adminPasswordInput').value;
+            
+            if(password === ADMIN_PASSWORD) {
+                isAdminAuthenticated = true;
+                document.getElementById('adminLoginForm').style.display = 'none';
+                document.getElementById('adminManagementPanel').style.display = 'block';
+                loadProductList();
+                resetProductForm();
+            } else {
+                document.getElementById('adminLoginMessage').innerHTML = 'Hatalı şifre! Lütfen tekrar deneyin.';
+                document.getElementById('adminLoginMessage').className = 'error';
+            }
+        }
+
+        // Ürün listesini yükle
+        function loadProductList() {
+            const products = loadProducts();
+            const productList = document.getElementById('productList');
+            productList.innerHTML = '';
+            
+            for (const productId in products) {
+                const product = products[productId];
+                const listItem = document.createElement('div');
+                listItem.className = 'product-list-item';
+                listItem.innerHTML = `
+                    <span>${product.name} (${product.price.toFixed(2)} TL)</span>
+                    <div class="product-list-actions">
+                        <button class="product-list-btn edit" data-id="${productId}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="product-list-btn delete" data-id="${productId}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                productList.appendChild(listItem);
+            }
+            
+            // Edit butonlarına event listener ekle
+            document.querySelectorAll('.product-list-btn.edit').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = this.dataset.id;
+                    editProduct(productId);
+                });
+            });
+            
+            // Delete butonlarına event listener ekle
+            document.querySelectorAll('.product-list-btn.delete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productId = this.dataset.id;
+                    deleteProduct(productId);
+                });
+            });
+        }
+        
+        // Ürün düzenleme formunu doldur
+        function editProduct(productId) {
+            const products = loadProducts();
+            const product = products[productId];
+            
+            if (!product) return;
+            
+            currentProductId = productId;
+            document.getElementById('adminProductAction').value = 'edit';
+            document.getElementById('productId').value = product.id;
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('discountRate').value = product.discount || '';
+            
+            const imagePreview = document.getElementById('imagePreview');
+            if (product.image) {
+                imagePreview.src = product.image;
+                imagePreview.style.display = 'block';
+            } else {
+                imagePreview.style.display = 'none';
+            }
+            
+            document.getElementById('productId').readOnly = true;
+        }
+        
+        // Ürün sil
+        function deleteProduct(productId) {
+            if (!confirm('Bu ürünü silmek istediğinize emin misiniz? Bu işlem geri alınamaz.')) {
+                return;
+            }
+            
+            const products = loadProducts();
+            delete products[productId];
+            storage.setItem('market_products', JSON.stringify(products));
+            
+            loadProductList();
+            renderProducts();
+            resetProductForm();
+            
+            showAdminMessage('Ürün başarıyla silindi!', 'success');
+        }
+        
+        // Formu sıfırla
+        function resetProductForm() {
+            currentProductId = null;
+            document.getElementById('adminProductAction').value = 'add';
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('productId').readOnly = false;
+            document.getElementById('adminMessage').innerHTML = '';
+        }
+        
+        // Ürün kaydet
+        function saveProduct() {
+            const action = document.getElementById('adminProductAction').value;
+            const productId = document.getElementById('productId').value.trim();
+            const productName = document.getElementById('productName').value.trim();
+            const productCategory = document.getElementById('productCategory').value.trim();
+            const productDescription = document.getElementById('productDescription').value.trim();
+            const productPrice = parseFloat(document.getElementById('productPrice').value);
+            const discountRate = parseInt(document.getElementById('discountRate').value) || null;
+            const productImage = document.getElementById('imagePreview').src || '';
+            
+            // Validasyon
+            if (!productId || !productName || !productCategory || isNaN(productPrice)) {
+                showAdminMessage('Lütfen tüm alanları doldurun!', 'error');
+                return false;
+            }
+            
+            if (productPrice <= 0) {
+                showAdminMessage('Fiyat 0 TL den büyük olmalıdır!', 'error');
+                return false;
+            }
+            
+            if (discountRate && (discountRate < 0 || discountRate > 100)) {
+                showAdminMessage('İndirim oranı 0-100 arasında olmalıdır!', 'error');
+                return false;
+            }
+            
+            const products = loadProducts();
+            
+            // Yeni ürün eklerken ID kontrolü
+            if (action === 'add' && products[productId]) {
+                showAdminMessage('Bu ID ile zaten bir ürün var!', 'error');
+                return false;
+            }
+            
+            // Ürün verilerini oluştur
+            const productData = {
+                id: productId,
+                name: productName,
+                category: productCategory,
+                description: productDescription,
+                price: productPrice,
+                discount: discountRate,
+                image: productImage || 'placeholder.jpg'
+            };
+            
+            // Ürünü kaydet
+            products[productId] = productData;
+            storage.setItem('market_products', JSON.stringify(products));
+            
+            // UI güncelle
+            loadProductList();
+            renderProducts();
+            
+            if (action === 'add') {
+                showAdminMessage('Yeni ürün başarıyla eklendi!', 'success');
+                resetProductForm();
+            } else {
+                showAdminMessage('Ürün başarıyla güncellendi!', 'success');
+            }
+            
+            return true;
+        }
+        
+        // Admin mesajı göster
+        function showAdminMessage(message, type) {
+            const messageEl = document.getElementById('adminMessage');
+            messageEl.innerHTML = message;
+            messageEl.className = type;
+            
+            // Mesajı 5 saniye sonra gizle
+            setTimeout(() => {
+                messageEl.innerHTML = '';
+                messageEl.className = '';
+            }, 5000);
+        }
+        
+        // Şifre değiştir
+        function changeAdminPassword() {
+            const newPassword = document.getElementById('adminNewPassword').value;
+            const confirmPassword = document.getElementById('adminConfirmPassword').value;
+            
+            if (!newPassword || !confirmPassword) {
+                showSettingsMessage('Lütfen tüm alanları doldurun!', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showSettingsMessage('Şifreler eşleşmiyor!', 'error');
+                return;
+            }
+            
+            // Bu örnekte şifre localStorage'da tutuluyor, gerçek uygulamada bu güvenli değil
+            // ADMIN_PASSWORD = newPassword; // Bu çalışmaz çünkü const
+            showSettingsMessage('Şifre değiştirme işlemi bu demo sürümünde devre dışıdır. Gerçek uygulamada sunucu tarafında yapılmalıdır.', 'error');
+        }
+        
+        // Ayarlar mesajı göster
+        function showSettingsMessage(message, type) {
+            const messageEl = document.getElementById('settingsMessage');
+            messageEl.innerHTML = message;
+            messageEl.className = type;
+            
+            // Mesajı 5 saniye sonra gizle
+            setTimeout(() => {
+                messageEl.innerHTML = '';
+                messageEl.className = '';
+            }, 5000);
+        }
+        
+        // Verileri dışa aktar
+        function exportData() {
+            const products = loadProducts();
+            const dataStr = JSON.stringify(products, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = 'ergin-market-urunler.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+        
+        // Verileri içe aktar
+        function importData() {
+            document.getElementById('importDataInput').click();
+        }
+        
+        // Tab değiştir
+        function switchTab(tabId) {
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.querySelector(`.admin-tab[data-tab="${tabId}"]`).classList.add('active');
+            document.getElementById(`${tabId}Tab`).classList.add('active');
+        }
+
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ürünleri yükle
+            renderProducts();
+            
+            // Admin linki event'leri
+            const adminLink = document.getElementById('adminLink');
+            adminLink.addEventListener('click', showAdminPanel);
+            
+            // Buton event'leri
+            document.getElementById('adminLoginBtn').addEventListener('click', adminLogin);
+            document.getElementById('adminCancelBtn').addEventListener('click', closeAdminPanel);
+            document.getElementById('closeAdminPanel').addEventListener('click', closeAdminPanel);
+            document.getElementById('adminSaveBtn').addEventListener('click', saveProduct);
+            document.getElementById('adminDeleteBtn').addEventListener('click', function() {
+                if (currentProductId) {
+                    deleteProduct(currentProductId);
+                } else {
+                    showAdminMessage('Lütfen önce bir ürün seçin!', 'error');
+                }
+            });
+            document.getElementById('adminResetBtn').addEventListener('click', resetProductForm);
+            document.getElementById('adminChangePasswordBtn').addEventListener('click', changeAdminPassword);
+            document.getElementById('exportDataBtn').addEventListener('click', exportData);
+            document.getElementById('importDataBtn').addEventListener('click', importData);
+            
+            // Tab event'leri
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    switchTab(this.dataset.tab);
+                });
+            });
+            
+            // Ürün resmi yükleme - BU KISIM DEĞİŞTİ (SENİN İSTEDİĞİN KISIM)
+            document.getElementById('productImage').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                const errorElement = document.getElementById('adminMessage');
+                const preview = document.getElementById('imagePreview');
+                
+                // Reset
+                if (errorElement) errorElement.textContent = '';
+                if (preview) preview.style.display = 'none';
+                
+                if (!file) return;
+                
+                // Boyut kontrolü (5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    if (errorElement) errorElement.textContent = 'Dosya boyutu 5MB\'dan büyük olamaz!';
+                    e.target.value = '';
+                    return;
+                }
+                
+                // Format kontrolü
+                if (!file.type.match('image/jpeg') && !file.type.match('image/png')) {
+                    if (errorElement) errorElement.textContent = 'Sadece JPEG/PNG dosyaları yükleyebilirsiniz!';
+                    e.target.value = '';
+                    return;
+                }
+                
+                // Önizleme göster
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    if (preview) {
+                        preview.src = event.target.result;
+                        preview.style.display = 'block';
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+            
+            // Form submit engelleme - BU KISIM DEĞİŞTİ (SENİN İSTEDİĞİN KISIM)
+            document.getElementById('productForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProduct();
+            });
+            
+            // Veri import
+            document.getElementById('importDataInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        try {
+                            const importedData = JSON.parse(event.target.result);
+                            storage.setItem('market_products', JSON.stringify(importedData));
+                            loadProductList();
+                            renderProducts();
+                            showSettingsMessage('Veriler başarıyla içe aktarıldı!', 'success');
+                        } catch (error) {
+                            showSettingsMessage('Geçersiz veri dosyası!', 'error');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            });
+            
+            // Enter tuşu ile giriş
+            document.getElementById('adminPasswordInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    adminLogin();
+                }
+            });
+            
+            // Admin paneli direkt aç
+            if(window.location.hash === '#admin') {
+                showAdminPanel();
+            }
+        });
+    </script>
+</body>
+</html>
